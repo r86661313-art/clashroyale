@@ -2,7 +2,6 @@ package com.example.royaleassist
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.ImageFormat
 import android.hardware.display.DisplayManager
 import android.media.ImageReader
 import android.media.projection.MediaProjection
@@ -36,14 +35,15 @@ class ScreenCaptureEngine(private val context: Context) {
         mediaProjection = projectionManager?.getMediaProjection(resultCode, data)
         val width = display?.width ?: 1080
         val height = display?.height ?: 1920
-        imageReader = ImageReader.newInstance(width, height, ImageFormat.RGBA_8888, 2)
+        // ImageFormat.RGBA_8888 == 1
+        imageReader = ImageReader.newInstance(width, height, android.graphics.ImageFormat.RGBA_8888, 2)
 
         captureThread = HandlerThread("ScreenCapture").apply { start() }
         captureHandler = Handler(captureThread!!.looper)
 
         mediaProjection?.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
-                stop()
+                this@ScreenCaptureEngine.stop()
             }
         }, captureHandler)
 
