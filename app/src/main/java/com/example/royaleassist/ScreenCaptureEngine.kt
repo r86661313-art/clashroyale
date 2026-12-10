@@ -36,7 +36,7 @@ class ScreenCaptureEngine(private val context: Context) {
         val width = display?.width ?: 1080
         val height = display?.height ?: 1920
         // ImageFormat.RGBA_8888 == 1
-        imageReader = ImageReader.newInstance(width, height, android.graphics.ImageFormat.RGBA_8888, 2)
+        imageReader = ImageReader.newInstance(width, height, 1, 2)
 
         captureThread = HandlerThread("ScreenCapture").apply { start() }
         captureHandler = Handler(captureThread!!.looper)
@@ -51,7 +51,7 @@ class ScreenCaptureEngine(private val context: Context) {
         mediaProjection?.createVirtualScreen(
             "RoyaleOverlay",
             width, height,
-            display?.densityDpi ?: 160,
+            160,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             surface,
             null, null
