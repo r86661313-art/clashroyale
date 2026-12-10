@@ -47,8 +47,9 @@ class ScreenCaptureEngine(private val context: Context) {
             }
         }, captureHandler)
 
+        val mp = mediaProjection ?: return
         val surface = imageReader?.surface ?: return
-        mediaProjection?.createVirtualScreen(
+        mp.createVirtualScreen(
             "RoyaleOverlay",
             width, height,
             160,
