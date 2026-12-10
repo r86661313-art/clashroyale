@@ -8,13 +8,22 @@ import android.view.Surface;
 
 /**
  * Java helper that wraps MediaProjection.createVirtualScreen().
- * Workaround for a Kotlin compiler quirk where createVirtualScreen()
- * is reported as an unresolved reference on MediaProjection.
+ * Uses reflection to work around Kotlin/Java compiler quirks resolving
+ * the createVirtualScreen method on MediaProjection.
  */
 public class ScreenCaptureHelper {
+    @SuppressWarnings("unchecked")
     public static VirtualDisplay createVirtualScreen(
             MediaProjection mp, String name, int width, int height, int dpi,
             int flags, Surface surface, VirtualDisplay.Callback callback, Handler handler) {
-        return mp.createVirtualScreen(name, width, height, dpi, flags, surface, callback, handler);
+        try {
+            java.lang.reflect.Method m = MediaProjection.class.getMethod(
+                    "createVirtualScreen",
+                    String.class, int.class, int.class, int.class, int.class,
+                    Surface.class, VirtualDisplay.Callback.class, Handler.class);
+            return (VirtualDisplay) m.invoke(mp, name, width, height, dpi, flags, surface, callback, handler);
+        } catch (Exception e) {
+            throw new RuntimeException("createVirtualScreen failed", e);
+        }
     }
 }
