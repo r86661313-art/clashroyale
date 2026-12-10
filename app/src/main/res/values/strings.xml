@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Royale Assist</string>
+
+    <!-- Main -->
+    <string name="btn_start_overlay">Старт оверлея</string>
+    <string name="btn_stop_overlay">Стоп оверлея</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="btn_chat">Чат с ИИ</string>
+    <string name="status_ready">Разрешения получены. Нажмите Старт.</string>
+    <string name="status_needs_overlay">Нужен доступ к оверлею.</string>
+    <string name="toast_overlay_started">Оверлей запущен</string>
+    <string name="toast_overlay_stopped">Оверлей остановлен</string>
+    <string name="toast_overlay_permission">Разрешение на оверлей не предоставлено</string>
+    <string name="toast_capture_cancelled">Захват экрана отменён</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки Royale Assist</string>
+    <string name="label_api_key">API-ключ нейросети</string>
+    <string name="hint_api_key">Введите ваш API-ключ</string>
+    <string name="label_provider">Провайдер</string>
+    <string name="provider_openai">OpenAI</string>
+    <string name="provider_anthropic">Anthropic</string>
+    <string name="provider_google">Google</string>
+    <string name="provider_other">Другое</string>
+    <string name="label_endpoint">Эндпоинт API</string>
+    <string name="hint_endpoint">https://api.openai.com/</string>
+    <string name="label_model">Модель</string>
+    <string name="hint_model">gpt-4o-mini</string>
+    <string name="label_chat">Чат с ИИ (вкл/выкл)</string>
+    <string name="label_random_colors">Режим рандомных цветов</string>
+    <string name="label_colors">Цвета подсказок</string>
+    <string name="color_defense">Защита (дефф)</string>
+    <string name="color_counter">Контратака</string>
+    <string name="color_spell">Заклинание AoE</string>
+    <string name="color_highlight">Выделение карты руки</string>
+    <string name="btn_random_colors">Сгенерировать случайные цвета</string>
+    <string name="label_roi">Калибровка области экрана (ROI)</string>
+    <string name="roi_left">Левая граница</string>
+    <string name="roi_top">Верхняя граница</string>
+    <string name="roi_right">Правая граница</string>
+    <string name="roi_bottom">Нижняя граница</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="toast_saved">Настройки сохранены</string>
+    <string name="toast_colors_generated">Цвета сгенерированы случайно</string>
+    <string name="toast_enter_api_key">Введите API-ключ в настройках</string>
+    <string name="toast_chat_disabled">Чат с ИИ отключён в настройках</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Чат с ИИ</string>
+    <string name="hint_message">Задайте вопрос по ситуации или колоде…</string>
+    <string name="btn_send">Отправить</string>
+    <string name="chat_welcome">Задайте вопрос по ситуации на поле или колоде соперника. Например: «Как защититься от Пеки минимально?»</string>
+</resources>

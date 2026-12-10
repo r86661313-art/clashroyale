@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RoyaleAssist" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryDark">@color/color_primary_dark</item>
+        <item name="colorAccent">@color/color_accent</item>
+        <item name="android:windowBackground">@color/color_background</item>
+    </style>
+
+    <style name="Theme.RoyaleAssist.Splash" parent="Theme.RoyaleAssist">
+        <item name="android:windowBackground">@color/color_background</item>
+    </style>
+</resources>
