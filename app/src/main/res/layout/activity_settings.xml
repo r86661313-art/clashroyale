@@ -1,27 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_background"
-    android:padding="16dp"
-    tools:context=".SettingsActivity">
+    android:padding="16dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:text="@string/settings_title"
-            android:textSize="22sp"
-            android:textStyle="bold"
             android:textColor="@color/color_text_primary"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etApiKey"
@@ -29,19 +26,13 @@
             android:layout_height="wrap_content"
             android:hint="@string/hint_api_key"
             android:inputType="textVisiblePassword"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginBottom="16dp" />
 
         <Spinner
             android:id="@+id/spProvider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/etApiKey"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etEndpoint"
@@ -49,10 +40,7 @@
             android:layout_height="wrap_content"
             android:hint="@string/hint_endpoint"
             android:inputType="textUri"
-            app:layout_constraintTop_toBottomOf="@id/spProvider"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/etModel"
@@ -60,163 +48,136 @@
             android:layout_height="wrap_content"
             android:hint="@string/hint_model"
             android:inputType="text"
-            app:layout_constraintTop_toBottomOf="@id/etEndpoint"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginBottom="20dp" />
 
         <CheckBox
             android:id="@+id/cbChatEnabled"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_chat"
-            app:layout_constraintTop_toBottomOf="@id/etModel"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="20dp"/>
+            android:layout_marginBottom="12dp" />
 
         <CheckBox
             android:id="@+id/cbRandomColors"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_random_colors"
-            app:layout_constraintTop_toBottomOf="@id/cbChatEnabled"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="12dp" />
 
         <Button
             android:id="@+id/btnRandomColors"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_random_colors"
-            app:layout_constraintTop_toBottomOf="@id/cbRandomColors"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="20dp"
+            android:text="@string/btn_random_colors" />
 
         <TextView
             android:id="@+id/tvColorsLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_colors"
+            android:textColor="@color/color_text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/color_text_primary"
-            app:layout_constraintTop_toBottomOf="@id/btnRandomColors"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="20dp"/>
+            android:layout_marginBottom="12dp" />
 
         <EditText
             android:id="@+id/etColorDefense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/color_defense"
-            app:layout_constraintTop_toBottomOf="@id/tvColorsLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="12dp" />
 
         <EditText
             android:id="@+id/etColorCounter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/color_counter"
-            app:layout_constraintTop_toBottomOf="@id/etColorDefense"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="12dp" />
 
         <EditText
             android:id="@+id/etColorSpell"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/color_spell"
-            app:layout_constraintTop_toBottomOf="@id/etColorCounter"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="12dp" />
 
         <EditText
             android:id="@+id/etColorHighlight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/color_highlight"
-            app:layout_constraintTop_toBottomOf="@id/etColorSpell"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            android:layout_marginBottom="20dp" />
 
         <TextView
             android:id="@+id/tvRoiLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_roi"
+            android:textColor="@color/color_text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/color_text_primary"
-            app:layout_constraintTop_toBottomOf="@id/etColorHighlight"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="20dp"/>
+            android:layout_marginBottom="12dp" />
 
-        <EditText
-            android:id="@+id/etRoiLeft"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/roi_left"
-            android:inputType="number"
-            android:layout_marginStart="8dp"
-            app:layout_constraintTop_toBottomOf="@id/tvRoiLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/etRoiRight"
-            android:layout_marginTop="12dp"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
 
-        <EditText
-            android:id="@+id/etRoiTop"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/roi_top"
-            android:inputType="number"
-            android:layout_marginStart="8dp"
-            app:layout_constraintTop_toBottomOf="@id/etRoiLeft"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/etRoiBottom"
-            android:layout_marginTop="8dp"/>
+            <EditText
+                android:id="@+id/etRoiLeft"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:hint="@string/roi_left"
+                android:inputType="number" />
 
-        <EditText
-            android:id="@+id/etRoiRight"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:hint="@string/roi_right"
-            android:inputType="number"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintTop_toBottomOf="@id/tvRoiLabel"
-            app:layout_constraintStart_toEndOf="@+id/etRoiLeft"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="12dp"/>
+            <EditText
+                android:id="@+id/etRoiTop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:hint="@string/roi_top"
+                android:inputType="number" />
+        </LinearLayout>
 
-        <EditText
-            android:id="@+id/etRoiBottom"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/roi_bottom"
-            android:inputType="number"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintTop_toBottomOf="@id/etRoiRight"
-            app:layout_constraintStart_toEndOf="@+id/etRoiTop"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="8dp"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <EditText
+                android:id="@+id/etRoiRight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:hint="@string/roi_right"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/etRoiBottom"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:hint="@string/roi_bottom"
+                android:inputType="number" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_save"
+            android:layout_marginBottom="24dp"
             android:backgroundTint="@color/color_primary"
-            android:textColor="@android:color/white"
-            app:layout_constraintTop_toBottomOf="@id/etRoiBottom"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp"/>
+            android:text="@string/btn_save"
+            android:textColor="@android:color/white" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </ScrollView>
