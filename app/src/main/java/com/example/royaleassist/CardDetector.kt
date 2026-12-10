@@ -23,5 +23,4 @@ class CardDetector {
         // listener?.onCardDetected("Рицар", 0.92f, width/2f, height/2f)
     }
 
-    fun setEnabled(enabled: Boolean) { isEnabled = enabled }
 }
