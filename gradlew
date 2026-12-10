@@ -1,18 +1,12 @@
 #!/bin/sh
-# Minimal Gradle wrapper.
-# Prefers a Gradle already on PATH (e.g. provided by gradle/actions/setup-gradle);
-# otherwise downloads the distribution from gradle-wrapper.properties.
+# Gradle wrapper — always downloads the distribution from gradle-wrapper.properties
+# (ignores any system gradle on PATH, which may be an incompatible version).
 APP_BASE_NAME=$(basename "$0")
 
 if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
     JAVACMD="$JAVA_HOME/bin/java"
 else
     JAVACMD=java
-fi
-
-# If gradle is already available, just delegate to it.
-if command -v gradle >/dev/null 2>&1; then
-    exec gradle "$@"
 fi
 
 GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
