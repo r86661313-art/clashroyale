@@ -21,18 +21,18 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    private const val REQUEST_OVERLAY_PERMISSION = 1001
-    private const val REQUEST_MEDIA_PROJECTION = 1002
+    private lateinit var mediaProjectionManager: MediaProjectionManager
 
     // Результат MediaProjection (передаётся в OverlayService через extras Intent)
     private var mediaProjectionResultCode = Activity.RESULT_CANCELED
     private var mediaProjectionData: Intent? = null
 
-    private lateinit var mediaProjectionManager: MediaProjectionManager
-
-    // Ключи extras — должны совпадать с константами в OverlayService
-    private const val EXTRA_RESULT_CODE = "com.example.royaleassist.EXTRA_RESULT_CODE"
-    private const val EXTRA_MEDIA_PROJECTION_DATA = "com.example.royaleassist.EXTRA_MEDIA_PROJECTION_DATA"
+    companion object {
+        const val REQUEST_OVERLAY_PERMISSION = 1001
+        const val REQUEST_MEDIA_PROJECTION = 1002
+        const val EXTRA_RESULT_CODE = "com.example.royaleassist.EXTRA_RESULT_CODE"
+        const val EXTRA_MEDIA_PROJECTION_DATA = "com.example.royaleassist.EXTRA_MEDIA_PROJECTION_DATA"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,11 +70,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun stopOverlay() {
         val intent = Intent(this, OverlayService::class.java).apply { action = "STOP_OVERLAY" }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            stopForegroundService(intent)
-        } else {
-            stopService(intent)
-        }
+        stopService(intent)
         Toast.makeText(this, "Оверлей остановлен", Toast.LENGTH_SHORT).show()
         updateUi()
     }
@@ -85,11 +81,7 @@ class MainActivity : AppCompatActivity() {
             putExtra(EXTRA_RESULT_CODE, mediaProjectionResultCode)
             putExtra(EXTRA_MEDIA_PROJECTION_DATA, mediaProjectionData)
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent)
-        } else {
-            startService(intent)
-        }
+        startService(intent)
         Toast.makeText(this, "Оверлей запущен", Toast.LENGTH_SHORT).show()
         mediaProjectionResultCode = Activity.RESULT_CANCELED
         mediaProjectionData = null

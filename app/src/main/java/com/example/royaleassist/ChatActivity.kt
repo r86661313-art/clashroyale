@@ -41,12 +41,12 @@ class ChatActivity : AppCompatActivity() {
     }
 
     private fun sendMessage() {
-        val text = binding.etMessage.text.toString().trim()
+        val text = binding.etMessage.text?.toString()?.trim() ?: ""
         if (text.isEmpty()) return
 
-        val apiKey = prefs.getString("pref_api_key", "")
-        val endpoint = prefs.getString("pref_endpoint", "https://api.openai.com/")
-        val model = prefs.getString("pref_model", "gpt-4o-mini")
+        val apiKey = prefs.getString("pref_api_key", "") ?: ""
+        val endpoint = prefs.getString("pref_endpoint", "https://api.openai.com/") ?: "https://api.openai.com/"
+        val model = prefs.getString("pref_model", "gpt-4o-mini") ?: "gpt-4o-mini"
         val chatEnabled = prefs.getBoolean("pref_chat_enabled", true)
 
         if (!chatEnabled) {
@@ -66,7 +66,7 @@ class ChatActivity : AppCompatActivity() {
                 val reply = askAi(apiKey, endpoint, model, text)
                 appendMessage("Ассистент", reply)
             } catch (e: Exception) {
-                appendMessage("Ассистент", "Ошибка: ${e.message}")
+                appendMessage("Ассистент", "Ошибка: ${e.message ?: e.toString()}")
             }
         }
     }
@@ -89,8 +89,6 @@ class ChatActivity : AppCompatActivity() {
             max_tokens = 400
         )
 
-        // Note: ApiClient uses a hardcoded base URL. For a real custom endpoint,
-        // Retrofit would need to be rebuilt per-request. Here we use the default.
         val response: Response<AiResponse> = ApiClient.service.chat(request)
         if (!response.isSuccessful || response.body() == null) {
             return "Ошибка API: ${response.code()} ${response.errorBody()?.string() ?: ""}"

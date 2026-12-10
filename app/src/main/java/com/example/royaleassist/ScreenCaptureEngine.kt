@@ -1,6 +1,7 @@
 package com.example.royaleassist
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.ImageFormat
 import android.hardware.display.DisplayManager
 import android.media.ImageReader
@@ -9,7 +10,6 @@ import android.media.projection.MediaProjectionManager
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.Display
-import android.view.Surface
 
 /**
  * Захват кадров экрана через MediaProjection.
@@ -31,7 +31,8 @@ class ScreenCaptureEngine(private val context: Context) {
         display = dm.getDisplay(Display.DEFAULT_DISPLAY)
     }
 
-    fun start(resultCode: Int, data: android.content.Intent?) {
+    fun start(resultCode: Int, data: Intent?) {
+        if (data == null) return
         mediaProjection = projectionManager?.getMediaProjection(resultCode, data)
         val width = display?.width ?: 1080
         val height = display?.height ?: 1920
@@ -46,12 +47,13 @@ class ScreenCaptureEngine(private val context: Context) {
             }
         }, captureHandler)
 
+        val surface = imageReader?.surface ?: return
         mediaProjection?.createVirtualScreen(
             "RoyaleOverlay",
             width, height,
-            display?.density ?: 1,
+            display?.densityDpi ?: 160,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            imageReader?.surface,
+            surface,
             null, null
         )
     }

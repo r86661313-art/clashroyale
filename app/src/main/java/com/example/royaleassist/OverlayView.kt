@@ -24,7 +24,7 @@ class OverlayView @JvmOverloads constructor(
         color = Color.WHITE
         textSize = 32f
         textAlign = Paint.Align.CENTER
-        fakeBoldText = true
+        setFakeBoldText(true)
     }
 
     // Состояние подсказок

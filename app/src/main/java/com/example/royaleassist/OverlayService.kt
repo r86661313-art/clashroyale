@@ -30,9 +30,10 @@ class OverlayService : Service() {
     private var mediaProjectionManager: MediaProjectionManager? = null
     private var isCapturing = false
 
-    // Ключи extras для передачи результата MediaProjection из MainActivity
-    private const val EXTRA_RESULT_CODE = "com.example.royaleassist.EXTRA_RESULT_CODE"
-    private const val EXTRA_MEDIA_PROJECTION_DATA = "com.example.royaleassist.EXTRA_MEDIA_PROJECTION_DATA"
+    companion object {
+        const val EXTRA_RESULT_CODE = "com.example.royaleassist.EXTRA_RESULT_CODE"
+        const val EXTRA_MEDIA_PROJECTION_DATA = "com.example.royaleassist.EXTRA_MEDIA_PROJECTION_DATA"
+    }
 
     private val overlayParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -65,7 +66,6 @@ class OverlayService : Service() {
         when (action) {
             "START_OVERLAY" -> {
                 startOverlay()
-                // Приём результата MediaProjection из MainActivity (через startForegroundService intent extras)
                 val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, -1) ?: -1
                 val data = intent?.getParcelableExtra<Intent>(EXTRA_MEDIA_PROJECTION_DATA)
                 if (resultCode == Activity.RESULT_OK && data != null) {
@@ -97,7 +97,6 @@ class OverlayService : Service() {
         if (isCapturing) stopCapture() else startCapture()
     }
 
-    /** Запуск захвата экрана (требует resultCode/data, которые приходят в onStartCommand) */
     private fun startCapture() {
         screenCapture?.stop()
         screenCapture = null
