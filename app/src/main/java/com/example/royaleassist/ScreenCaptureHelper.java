@@ -14,7 +14,7 @@ import android.view.Surface;
 public class ScreenCaptureHelper {
     public static VirtualDisplay createVirtualScreen(
             MediaProjection mp, String name, int width, int height, int dpi,
-            int flags, Surface surface, MediaProjection.Callback callback, Handler handler) {
+            int flags, Surface surface, VirtualDisplay.Callback callback, Handler handler) {
         return mp.createVirtualScreen(name, width, height, dpi, flags, surface, callback, handler);
     }
 }
