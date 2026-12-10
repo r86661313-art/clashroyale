@@ -49,14 +49,7 @@ class ScreenCaptureEngine(private val context: Context) {
 
         val mp = mediaProjection ?: return
         val surface = imageReader?.surface ?: return
-        mp.createVirtualScreen(
-            "RoyaleOverlay",
-            width, height,
-            160,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            surface,
-            null, null
-        )
+        mp.createVirtualScreen("RoyaleOverlay", width, height, 160, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, surface, null, null)
     }
 
     fun stop() {
