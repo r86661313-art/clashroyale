@@ -23,7 +23,7 @@ class ScreenCaptureEngine(private val context: Context) {
     private var captureThread: HandlerThread? = null
     private var captureHandler: Handler? = null
 
-    var onFrameCaptured: ((byte[], Int, Int) -> Unit)? = null
+    var onFrameCaptured: ((ByteArray, Int, Int) -> Unit)? = null
 
     fun init() {
         projectionManager = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager?
