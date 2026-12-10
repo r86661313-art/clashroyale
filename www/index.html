@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Украшения — витрина</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #faf7f0; /* молочно-бежевый */
+    color: #2c2c2c;
+    line-height: 1.5;
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    background: #fff7e6;
+    border-bottom: 2px solid #d4af37;
+  }
+
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0 0 0.5rem;
+    font-size: 2.2rem;
+    color: #8b6914;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: #b8860b;
+    font-size: 1rem;
+  }
+
+  /* Общая кнопка WhatsApp */
+  .whatsapp-bar {
+    text-align: center;
+    padding: 1rem;
+    background: #fff7e6;
+  }
+
+  .btn-whatsapp {
+    display: inline-block;
+    background: #25d366;
+    color: #fff;
+    padding: 0.9rem 1.6rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: inherit;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .btn-whatsapp:hover { background: #1ebe57; }
+
+  /* Фильтры */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    padding: 1rem;
+    background: #fff;
+    border-bottom: 1px solid #e8e0d0;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 2px solid #d4af37;
+    color: #8b6914;
+    padding: 0.6rem 1.3rem;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: #d4af37;
+    color: #fff;
+  }
+
+  /* Сетка карточек */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e8e0d0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, #efe9d9, #e2d9c3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b8860b;
+    font-size: 0.85rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b8860b;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.2rem;
+    margin: 0 0 0.4rem;
+    color: #2c2c2c;
+  }
+
+  .card-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #8b6914;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: #666;
+    margin-bottom: auto;
+  }
+
+  .card-btn {
+    margin-top: 0.8rem;
+    padding: 0.75rem;
+    background: #8b6914;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .card-btn:hover { background: #6f5010; }
+
+  /* Адаптив: на узких экранах — 2 карточки в ряд */
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .card-img { height: 190px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Золотая нить</h1>
+  <p class="subtitle">Нежная бижутерия — в один клик в WhatsApp</p>
+</header>
+
+<div class="whatsapp-bar">
+  <a href="#" class="btn-whatsapp" id="btnGeneral">Написать в WhatsApp</a>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-category="all">Все</button>
+  <button class="filter-btn" data-category="Серьги">Серьги</button>
+  <button class="filter-btn" data-category="Кольца">Кольца</button>
+  <button class="filter-btn" data-category="Колье">Колье</button>
+  <button class="filter-btn" data-category="Браслеты">Браслеты</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  /* ==================== НАСТРОЙКИ ==================== */
+  const PHONE = '79283825316'; // номер продавца без + и без пробелов
+
+  const GENERAL_TEXT = 'Здравствуйте, хотелось бы посмотреть вашу бижутерию';
+
+  /* ==================== ТОВАРЫ ====================
+     Чтобы добавить или изменить товар, отредактируйте
+     один объект в этом списке. Поля:
+       name        — название
+       category    — категория (Серьги / Кольца / Колье / Браслеты)
+       price       — цена
+       description — описание
+       image       — путь к фото (например "img/sergi-1.jpg")
+  ==================== */
+  const PRODUCTS = [
+    {
+      name: 'Колье «Ажурное»',
+      category: 'Колье',
+      price: '2 100 ₽',
+      description: 'Золотое колье на тканевой валике.',
+      image: 'img/koleo-1.jpg'
+    },
+    {
+      name: 'Браслет «Цепочка»',
+      category: 'Браслеты',
+      price: '1 450 ₽',
+      description: 'Золотой браслет с цепями.',
+      image: 'img/bracelet-1.jpg'
+    },
+    {
+      name: 'Серьги «Клевер»',
+      category: 'Серьги',
+      price: '950 ₽',
+      description: 'Золотые серьги с цветочком.',
+      image: 'img/sergi-1.jpg'
+    },
+    {
+      name: 'Кольцо «Камень»',
+      category: 'Кольца',
+      price: '800 ₽',
+      description: 'Кольцо с крупным камнем в коробке Pandora.',
+      image: 'img/ring-1.jpg'
+    }
+  ];
+
+  /* ==================== ФУНКЦИИ ==================== */
+  const grid = document.getElementById('grid');
+  const btnGeneral = document.getElementById('btnGeneral');
+
+  function waLink(text) {
+    return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  }
+
+  function render(category) {
+    grid.innerHTML = '';
+    const list = category === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter(p => p.category === category);
+
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-img">📷 ${p.name}</div>
+        <div class="card-body">
+          <span class="card-category">${p.category}</span>
+          <h2 class="card-name">${p.name}</h2>
+          <div class="card-price">${p.price}</div>
+          <p class="card-desc">${p.description}</p>
+          <button class="card-btn">Хочу это</button>
+        </div>
+      `;
+
+      const btn = card.querySelector('.card-btn');
+      const productText = `Здравствуйте, хочу это: ${p.name} (${p.price})`;
+      btn.addEventListener('click', () => {
+        location.href = waLink(productText);
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* Кнопки фильтрации */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.category);
+    });
+  });
+
+  /* Общая кнопка WhatsApp */
+  btnGeneral.href = waLink(GENERAL_TEXT);
+
+  /* Старт */
+  render('all');
+</script>
+
+</body>
+</html>

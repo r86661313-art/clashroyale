@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+build/
+android/build/
+android/app/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+
+# Local configuration
+local.properties
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Capacitor generated/copied assets (synced in CI via npx cap sync android)
+android/app/src/main/assets/public
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# Logs
+*.log
+npm-debug.log*
